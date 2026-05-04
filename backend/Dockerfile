@@ -1,10 +1,10 @@
-# Use Java 17
-FROM openjdk:17-jdk-slim
+# Use Java 17 (stable image)
+FROM eclipse-temurin:17-jdk
 
 # Set working directory
 WORKDIR /app
 
-# Copy all files
+# Copy project files
 COPY . .
 
 # Give permission to mvnw
