@@ -1,17 +1,12 @@
-# Use Java 17 (stable image)
-FROM eclipse-temurin:17-jdk
+# Use Java + Maven
+FROM maven:3.9.9-eclipse-temurin-17
 
-# Set working directory
 WORKDIR /app
 
-# Copy project files
 COPY . .
 
-# Give permission to mvnw
-RUN chmod +x mvnw
+# Build project
+RUN mvn clean package -DskipTests
 
-# Build the project
-RUN ./mvnw clean package -DskipTests
-
-# Run the application
+# Run app
 CMD ["java", "-jar", "target/*.jar"]
